@@ -1,4 +1,4 @@
-# orca-council
+# council
 
 [English](README.md) | **简体中文**
 
@@ -15,14 +15,7 @@
 ## 安装
 
 ```bash
-npx skills add kolapapa/orca-council -g -a claude-code
-```
-
-也可以克隆后软链接，以后 `git pull` 就能更新：
-
-```bash
-git clone https://github.com/kolapapa/orca-council.git
-ln -s "$PWD/orca-council/skills/council" ~/.claude/skills/council
+npx skills add kolapapa/skills -s council -g -a claude-code
 ```
 
 需要：Orca 正在运行，装有 `git`、`jq`，以及至少两个已登录的 agent CLI（用 `orca agent installed` 查看）。评审 PR 还需要 `gh`。

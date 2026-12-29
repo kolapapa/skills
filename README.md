@@ -1,47 +1,28 @@
-# orca-council
+# skills
 
-**English** | [简体中文](README.zh-CN.md)
+我自己写的 agent skills。换电脑时克隆下来跑一次 `install.sh` 就能用。
 
-A Claude Code skill that puts one hard question, or one PR, in front of coding agents from different vendors (Claude, Codex, Antigravity) through [Orca](https://github.com/stablyai/orca), and turns their answers into one decision based on evidence.
+My own agent skills for Claude Code. Clone and run `install.sh` to set up a new machine.
 
-Inspired by [karpathy/llm-council](https://github.com/karpathy/llm-council). The difference: the members are agents that read your repository, and they check each other's claims against the code instead of ranking each other's answers.
-
-## How it works
-
-1. **Independent answers.** Every member gets the same neutral question and works in a shared read-only worktree at the latest default branch.
-2. **Cross-examination.** Claims that are disputed, or made by one member only, go to the others without a name attached. They try to refute them in the code.
-3. **Decision.** The session you started it from (the chair) checks the evidence and reports the recommendation, the disagreements, the minority view and what is left for you to decide.
-
-## Install
+## 安装 / Install
 
 ```bash
-npx skills add kolapapa/orca-council -g -a claude-code
+git clone https://github.com/kolapapa/skills.git ~/workspace/skills
+~/workspace/skills/install.sh
 ```
 
-Or link a clone, so `git pull` updates it:
+- 每个 skill 会软链接到 `~/.claude/skills/`，以后 `git pull` 就能更新。加了新 skill 再跑一次脚本。
+- 已有的同名 skill 会移到 `~/.claude/skills/.backup-<时间>/`，不会删除。
+- `./install.sh --check` 只查看状态，不改任何东西。
 
-```bash
-git clone https://github.com/kolapapa/orca-council.git
-ln -s "$PWD/orca-council/skills/council" ~/.claude/skills/council
-```
+只装其中一个 / Install just one: `npx skills add kolapapa/skills -s council -g -a claude-code`
 
-Needs: Orca running, `git`, `jq`, and at least two agent CLIs that are logged in (`orca agent installed` lists them). `gh` is needed for PR reviews.
+## Skills
 
-## Use
+| Skill | 用法 / Usage | 做什么 / What it does | 需要 / Needs |
+|---|---|---|---|
+| [council](skills/council/README.zh-CN.md) ([EN](skills/council/README.md)) | `/council <问题>`、`/council review [#PR]`、`/council stats` | 让不同厂商的 agent 各自回答、匿名互相挑错，再按证据给结论。Agents from different vendors answer, cross-examine each other, and the evidence decides | [Orca](https://github.com/stablyai/orca), `git`, `jq`, `gh` |
 
-| Command | What it does |
-|---|---|
-| `/council <question>` | The full council |
-| `/council review [#PR]` | Claude and Codex review the same commit of a PR, merged into one table |
-| `/council stats` | Which vendor finds what the others miss |
+## 加一个 skill / Add one
 
-Good for decisions that are hard to undo: architecture, migration order, a failure nobody can explain, a risky PR. For a question one agent can settle by reading the code, it answers directly.
-
-## Before you use it
-
-- **Cost:** a full council is three agent runs, plus up to three follow-ups.
-- **Privacy:** the question and the code go to every vendor you include. Keep secrets and customer data out of the question.
-- **Read-only by instruction:** members are told not to change anything; it is not a sandbox. If one does change the worktree, closing refuses to remove it.
-- **Anonymity:** members do not learn who made a claim, but Orca's messages can show the chair a member's model.
-- Reports and the tally stay on your machine in `~/.council/` (`COUNCIL_HOME` changes it).
-- Tested on macOS only. The PR review flow is new and has had little real use.
+放到 `skills/<name>/SKILL.md`，在上面的表里加一行，再跑 `./install.sh`。仓库是公开的，提交前确认没有密钥、内部地址和公司信息。
