@@ -16,7 +16,8 @@ round. Without a number, use the current branch's PR (`gh pr view --json number`
 
 Leave out known weak spots and earlier review findings.
 
-**Step 2.** `council.sh start pr-<n> --question <file> --pr <n> --agents claude,codex`
+**Step 2.** `council.sh start pr-<n> --question <file> --pr <n> --agents claude,codex`,
+or any two installed agents from different vendors.
 
 **Step 3.** Check every finding against the code yourself. Use `council.sh cross` only for
 a blocking finding you cannot settle.

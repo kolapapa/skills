@@ -9,9 +9,8 @@ You are the **chair**: you frame the question, cross-examine the answers and wri
 decision. The members, one per vendor, do the answering. Evidence decides, never the
 number of votes: models from different vendors can share the same mistake.
 
-Needs Orca running, `jq` and `git`. `council.sh` below is `scripts/council.sh` next to
-this file (usually `~/.claude/skills/council/scripts/council.sh`); its header lists the
-options.
+Needs Orca running, `jq` and `git`. `council.sh` below is `scripts/council.sh` in the
+folder this file is in; call it by its absolute path. Its header lists the options.
 
 | Input | Do |
 |---|---|
@@ -52,9 +51,11 @@ council.sh start <slug> --question <file>
 
 The members share one read-only worktree at the freshly fetched default branch. Use
 `--base <ref>` for another commit, `--repo <path>` when you are not inside the repo,
-`--no-repo` when the question is not about code. Pass `--agents` when the user names the
-members; keep them on different vendors (Antigravity and Copilot can also run Claude
-models).
+`--no-repo` when the question is not about code.
+
+The members default to `claude,codex,antigravity`. Pass `--agents` when the user names others
+or `orca agent installed` lacks one of these, and keep the members on different vendors:
+several agents can run another vendor's models.
 
 Tell the user the council started and end your turn; Orca wakes you for each report.
 Until every member has reported or failed, end the turn again without commenting on the

@@ -1,28 +1,42 @@
 # skills
 
-我自己写的 agent skills。换电脑时克隆下来跑一次 `install.sh` 就能用。
+**English** | [简体中文](README.zh-CN.md)
 
-My own agent skills for Claude Code. Clone and run `install.sh` to set up a new machine.
-
-## 安装 / Install
-
-```bash
-git clone https://github.com/kolapapa/skills.git ~/workspace/skills
-~/workspace/skills/install.sh
-```
-
-- 每个 skill 会软链接到 `~/.claude/skills/`，以后 `git pull` 就能更新。加了新 skill 再跑一次脚本。
-- 已有的同名 skill 会移到 `~/.claude/skills/.backup-<时间>/`，不会删除。
-- `./install.sh --check` 只查看状态，不改任何东西。
-
-只装其中一个 / Install just one: `npx skills add kolapapa/skills -s council -g -a claude-code`
+Skills for coding agents. Each one is a plain folder with a `SKILL.md`, so any agent that supports the [Agent Skills](https://agentskills.io) format can use it: Codex, pi, omp, Antigravity, Claude Code and others.
 
 ## Skills
 
-| Skill | 用法 / Usage | 做什么 / What it does | 需要 / Needs |
-|---|---|---|---|
-| [council](skills/council/README.zh-CN.md) ([EN](skills/council/README.md)) | `/council <问题>`、`/council review [#PR]`、`/council stats` | 让不同厂商的 agent 各自回答、匿名互相挑错，再按证据给结论。Agents from different vendors answer, cross-examine each other, and the evidence decides | [Orca](https://github.com/stablyai/orca), `git`, `jq`, `gh` |
+| Skill | What it does | Needs |
+|---|---|---|
+| [council](skills/council/README.md) | Puts one hard question or one PR in front of agents from different vendors. They answer independently and cross-examine each other; the evidence decides, not a vote | [Orca](https://github.com/stablyai/orca), `git`, `jq`; `gh` for PRs |
 
-## 加一个 skill / Add one
+## Install
 
-放到 `skills/<name>/SKILL.md`，在上面的表里加一行，再跑 `./install.sh`。仓库是公开的，提交前确认没有密钥、内部地址和公司信息。
+With the [skills CLI](https://github.com/vercel-labs/skills), which asks which agents to install to:
+
+```bash
+npx skills add kolapapa/skills
+```
+
+Or clone and link, so `git pull` updates every agent at once:
+
+```bash
+git clone https://github.com/kolapapa/skills.git
+./skills/install.sh
+```
+
+`install.sh` links each skill into `~/.agents/skills`, the folder many agents share, and into `~/.claude/skills` when Claude Code is present. For an agent that reads another folder, add `--dir <folder>`. A different skill with the same name is moved to a backup folder, never deleted. `./install.sh --check` reports without changing anything.
+
+Start a new agent session afterwards so it picks the skills up.
+
+## Use
+
+Ask for a skill by name, for example "use the council skill to decide …". Many agents also have a shortcut, such as `/council`; the exact form depends on the agent.
+
+## Contributing
+
+Issues and pull requests are welcome. A new skill goes in `skills/<name>/SKILL.md` with a row in both READMEs. Keep the instructions free of agent-specific paths and tools, or say clearly what they need.
+
+## License
+
+[MIT](LICENSE)
